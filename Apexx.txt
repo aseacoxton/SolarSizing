@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Solar Sizing App</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #2dbe5d;
+      padding: 20px;
+      max-width: 600px;
+      margin: auto;
+    }
+    h1 {
+      text-align: center;
+      color: #2c3e50;
+      background: #e2f106;
+      padding: 20px;
+      max-width: 600px;
+    }
+    label {
+      display: block;
+      margin-top: 15px;
+      font-weight: bold;
+    }
+    input, select {
+      width: 100%;
+      padding: 8px;
+      margin-top: 5px;
+    }
+    button {
+      margin-top: 20px;
+      padding: 10px;
+      background-color: #8781e7;
+      color: rgb(240, 15, 15);
+      border: none;
+      cursor: pointer;
+    }
+    button:hover {
+      background-color: #314ada;
+    }
+    #results {
+      margin-top: 30px;
+      background: #ecf0f1;
+      padding: 15px;
+      border-radius: 5px;
+    }
+    footer {
+      background-color: chartreuse;
+      color: mediumblue;
+      text-align: center;
+      font-weight: bold;
+      font-family: Arial, Helvetica, sans-serif;
+      max-width: 600px;
+      margin: auto;
+      padding: 30px;
+    }
+  </style>
+</head>
+<body>
+  <h1>Solar Panel & Battery Sizing</h1>
+
+  <label for="usage">Daily Energy Usage (Wh):</label>
+  <input type="number" id="usage" placeholder="e.g. 500">
+
+  <label for="systemvoltage">System Voltage (V):</label>
+  <input type="number" id="systemvoltage" placeholder="e.g. 12 or 24">
+
+  <label for="daysofautonomy">Days of Autonomy:</label>
+  <input type="number" id="daysofautonomy" placeholder="e.g. 5">
+
+  <label for="depthofdischarge">Depth of Discharge (%):</label>
+  <input type="number" id="depthofdischarge" placeholder="e.g. 100">
+
+  <label for="location">Peak Sun Hours:</label>
+  <select id="location">
+    <option value="6.7">6.7</option>
+    <option value="6.6">6.6</option>
+    <option value="6.5">6.5</option>
+    <option value="6.4">6.4</option>
+    <option value="6.3">6.3</option>
+    <option value="6.2">6.2</option>
+    <option value="6.1">6.1</option>
+    <option value="6.0">6.0</option>
+    <option value="5.9">5.9</option>
+    <option value="5.8">5.8</option>
+    <option value="5.7">5.7</option>
+    <option value="5.6">5.6</option>
+    <option value="5.5">5.5</option>
+    <option value="5.4">5.4</option>
+    <option value="5.3">5.3</option>
+    <option value="5.2">5.2</option>
+    <option value="5.1">5.1</option>
+    <option value="5.0">5.0</option>
+    <option value="4.9">4.9</option>
+    <option value="4.8">4.8</option>
+    <option value="4.7">4.7</option>
+    <option value="4.6">4.6</option>
+    <option value="4.5">4.5</option>
+    <option value="4.4">4.4</option>
+    <option value="4.3">4.3</option>
+    <option value="4.2">4.2</option>
+  </select>
+
+  <button onclick="calculateSizing()">Calculate</button>
+
+  <div id="results"></div>
+
+  <script>
+    function calculateSizing() {
+      const usage = parseFloat(document.getElementById('usage').value);
+      const peaksunhours = parseFloat(document.getElementById('location').value);
+      const daysofautonomy = parseFloat(document.getElementById('daysofautonomy').value);
+      const depthofdischarge = parseFloat(document.getElementById('depthofdischarge').value);
+      const systemvoltage = parseFloat(document.getElementById('systemvoltage').value);
+
+      if (
+        isNaN(usage) || isNaN(peaksunhours) ||
+        isNaN(daysofautonomy) || isNaN(depthofdischarge) || isNaN(systemvoltage)
+      ) {
+        alert("Please fill in all fields correctly.");
+        return;
+      }
+
+      const panelEfficiency = 0.75; // 75% system efficiency
+      const panelSize = usage / (peaksunhours * panelEfficiency); // W
+      const batterySize = (usage * daysofautonomy) / ((depthofdischarge / 100) * systemvoltage); // Ah
+
+      document.getElementById('results').innerHTML = `
+        <h3>Recommended System:</h3>
+        <p><strong>Solar Panel Capacity:</strong> ${panelSize.toFixed(2)} W</p>
+        <p><strong>Battery Storage:</strong> ${batterySize.toFixed(2)} Ah</p>
+        <p><em>Estimates based on peak sun hours and system efficiency of 75%.</em></p>
+      `;
+    }
+  </script>
+</body>
+ <footer>©2025 email: aseacoxton@gmail.com</footer>
+</html>
